@@ -165,6 +165,12 @@ def im4m_verify(input_: BinaryIO, build_manifest: BinaryIO, verbose: bool) -> No
             f'Selected build identity: {manifest["BuildIdentities"].index(identity) + 1}'
         )
         for name, image_info in identity['Manifest'].items():
+            if name.startswith('Cryptex'):
+                if verbose:
+                    click.echo(f'Component: {name} is a Cryptex component, skipping...')
+
+                continue
+
             if 'Digest' not in image_info.keys():
                 if verbose:
                     click.echo(f'Component: {name} has no hash, skipping...')
